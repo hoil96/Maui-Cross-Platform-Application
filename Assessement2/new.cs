@@ -8,5 +8,6 @@ namespace Assessement2
 {
     internal class @new
     {
+        // This class is intentionally left empty.
     }
 }
