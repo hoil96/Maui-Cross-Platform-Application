@@ -1,4 +1,6 @@
-﻿namespace Assessement2;
+﻿using Assessement2.Model;
+
+namespace Assessement2;
 
 public class MainAppConsole
 {
