@@ -9,12 +9,16 @@ public class Database
 
     public Database()
     {
-        // bin/debug/net9.0
+        
         string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        string dbRelaPath = Path.Combine(baseDir, @"..\..\..\Farm.db");
-        string dbFullPath = Path.GetFullPath(dbRelaPath);
+        string dbFullPath = Path.Combine(baseDir, "FarmData.db");
 
+     
+
+        // DB 
         _connection = new SQLiteAsyncConnection(dbFullPath);
+
+        
         _connection.CreateTableAsync<Cow>().Wait();
         _connection.CreateTableAsync<Sheep>().Wait();
     }

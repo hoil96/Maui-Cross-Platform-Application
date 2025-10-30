@@ -9,9 +9,12 @@ public class Farm
     public string? Colour { get; set; }
 
     public double Tax => Weight * 0.02;
+
+    public string DisplayInfo => ToString();
+
     public override string ToString()
     {
-        return $"{this.GetType().Name,-10}{this.Id,-5}{this.Expense,-10}{this.Weight,-10}{this.Colour,-10}";
+        return $"{GetType().Name,-8}{Id,-6}{Expense,-10:F1}{Weight,-10:F1}{Colour,-10}";
     }
 }
 [Table("Cow")]
@@ -23,11 +26,11 @@ public class Cow : Farm
     public double Cost => Expense + Tax;
     public double Profit => Income - Cost;
 
+    public string DisplayInfo => ToString();
 
     public override string ToString()
     {
-        return base.ToString() +
-               $" Milk:{Milk,-8} Income:{Income,-8:F1} Tax:{Tax,-8:F1} Profit:{Profit,-8:F1}";
+        return $"{GetType().Name,-8}{Id,-6}{Expense,-10:F1}{Weight,-10:F1}{Colour,-10}{Milk,-10:F1}";
     }
 }
 
@@ -40,9 +43,10 @@ public class Sheep : Farm
     public double Cost => Expense + Tax;
     public double Profit => Income - Cost;
 
+    public string DisplayInfo => ToString();
+
     public override string ToString()
     {
-        return base.ToString() +
-               $" Wool:{Wool,-8} Income:{Income,-8:F1} Tax:{Tax,-8:F1} Profit:{Profit,-8:F1}";
+        return $"{GetType().Name,-8}{Id,-6}{Expense,-10:F1}{Weight,-10:F1}{Colour,-10}{Wool,-10:F1}";
     }
 }

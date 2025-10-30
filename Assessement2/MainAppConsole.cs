@@ -1,4 +1,4 @@
-﻿using Assessement2.Model;
+﻿using Assessement2;
 
 namespace Assessement2;
 
@@ -49,39 +49,6 @@ public class MainAppConsole
         }
     }
 
-    public async Task RunAsync()
-    {
-        while (true)
-        {
-            Console.WriteLine("====Menu====");
-            Console.WriteLine("1. Insert record");
-            Console.WriteLine("2. Delete record");
-            Console.WriteLine("3. Update record");
-            Console.WriteLine("4. View all");
-            Console.WriteLine("0. Exit");
-            Console.Write("Select: ");
-            var input = Console.ReadLine();
-
-            switch (input)
-            {
-                case "1":
-                    await InsertRecordAsync();
-                    break;
-                case "2":
-                    await DeleteRecordAsync();
-                    break;
-                case "3":
-                    await UpdateRecordAsync();
-                    break;
-                case "4":
-                    await DisplayAllAsync();
-                    break;
-                case "0":
-                    return;
-            }
-        }
-    }
-
     private async Task InsertRecordAsync()
     {
         Console.WriteLine("====Insert records====");
@@ -94,8 +61,16 @@ public class MainAppConsole
         Console.Write("Enter weight: ");
         double weight = double.Parse(Console.ReadLine() ?? "0");
 
-        Console.Write("Enter livestock colour (black/red/white): ");
-        string colour = Console.ReadLine();
+        string[] validColours = { "black", "red", "white" };
+        string colour;
+        while (true)
+        {
+            Console.Write("Enter livestock colour (black/red/white): ");
+            colour = Console.ReadLine()?.ToLower() ?? "";
+            if (validColours.Contains(colour))
+                break;
+            Console.WriteLine("Invalid input. Please enter black, red, or white.");
+        }
 
         if (type == "cow")
         {
@@ -196,8 +171,6 @@ public class MainAppConsole
         Livestock.Clear();
         var all = await database.ReadItemsAsync();
         all.ForEach(x => Livestock.Add(x));
-
-        Console.WriteLine("==Livestock List==");
         PrintAll();
     }
 
