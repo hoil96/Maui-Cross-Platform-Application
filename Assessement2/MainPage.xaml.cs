@@ -20,9 +20,10 @@ public partial class MainPage : ContentPage
     // Load DB
     private async void OnLoadLivestockClicked(object sender, EventArgs e)
     {
-        
         await LoadLivestockAsync();
+
     }
+
 
     private async Task LoadLivestockAsync()
     {
@@ -42,7 +43,7 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        
+
         string type = await DisplayPromptAsync("Query", "Enter livestock type (All/Cow/Sheep):");
         if (string.IsNullOrWhiteSpace(type)) return;
         type = type.ToLower();
@@ -51,7 +52,7 @@ public partial class MainPage : ContentPage
         if (string.IsNullOrWhiteSpace(colour)) return;
         colour = colour.ToLower();
 
-        
+
         var query = Livestock.AsEnumerable();
         if (type != "all") query = query.Where(x => x.GetType().Name.ToLower() == type);
         if (colour != "all") query = query.Where(x => x.Colour?.ToLower() == colour);
@@ -83,7 +84,7 @@ public partial class MainPage : ContentPage
 
         double percentage = (double)selectedCount / totalLivestock * 100;
 
-        
+
         QueryOutput.Text +=
             $"Enter livestock type (All/Cow/Sheep): {type}\n" +
             $"Enter livestock colour (All/Black/Red/White): {colour}\n" +
@@ -102,12 +103,17 @@ public partial class MainPage : ContentPage
     // Insert
     private async void OnInsertClicked(object sender, EventArgs e)
     {
+        QueryOutput.Text += "\n==== Insert Records ====\n\n== Livestock List ==\n";
+
+        foreach (var item in Livestock)
+            QueryOutput.Text += item.ToString() + "\n";
+
         // Livestock Type 
         string type;
         while (true)
         {
             type = await DisplayPromptAsync("Insert", "Enter livestock type (cow/sheep):");
-            if (string.IsNullOrWhiteSpace(type)) return; 
+            if (string.IsNullOrWhiteSpace(type)) return;
 
             type = type.ToLower();
             if (type == "cow" || type == "sheep")
@@ -191,64 +197,181 @@ public partial class MainPage : ContentPage
             await _database.InsertSheepAsync(sheep);
         }
 
-        
+
+       
         await LoadLivestockAsync();
+
+        // Console output
+        QueryOutput.Text += "\n==== Record added ====\n";
+        foreach (var item in Livestock)
+        {
+            QueryOutput.Text += item.ToString() + "\n";
+        }
+        QueryOutput.Text += "=========================\n\n";
+
     }
 
     // Update
     private async void OnUpdateClicked(object sender, EventArgs e)
     {
-        if (LivestockView.SelectedItem is not Farm selected)
+        QueryOutput.Text += "\n==== Update Records ====\n\n== Livestock List ==\n";
+
+        foreach (var item in Livestock)
+            QueryOutput.Text += item.ToString() + "\n";
+
+        int id;
+        while (true)
         {
-            await DisplayAlert("Error", "Select an item first", "OK");
-            return;
+            string idInput = await DisplayPromptAsync("Update", "Enter livestock id:");
+            if (string.IsNullOrWhiteSpace(idInput))
+                return;
+
+            if (!int.TryParse(idInput, out id))
+            {
+                await DisplayAlert("Error", "Invalid input. Please enter a numeric id.", "OK");
+                continue; 
+            }
+
+            var record = Livestock.FirstOrDefault(x => x.Id == id);
+            if (record == null)
+            {
+                await DisplayAlert("Error", $"Non-existent livestock id: {id}", "OK");
+                continue; 
+            }
+
+           // Data
+            QueryOutput.Text += $"Existing record to be updated: {record}\n";
+
+            
+            double newExpense, newWeight;
+            string newColour;
+
+            // Expense
+            while (true)
+            {
+                string expenseInput = await DisplayPromptAsync("Update", "Enter new expense:");
+                if (double.TryParse(expenseInput, out newExpense))
+                    break;
+                await DisplayAlert("Error", "Invalid numeric input for expense.", "OK");
+            }
+
+            // Weight
+            while (true)
+            {
+                string weightInput = await DisplayPromptAsync("Update", "Enter new weight:");
+                if (double.TryParse(weightInput, out newWeight))
+                    break;
+                await DisplayAlert("Error", "Invalid numeric input for weight.", "OK");
+            }
+
+            // Colour
+            while (true)
+            {
+                newColour = await DisplayPromptAsync("Update", "Enter colour (black/red/white):");
+                if (string.IsNullOrWhiteSpace(newColour)) continue;
+
+                newColour = newColour.ToLower();
+                if (newColour == "black" || newColour == "red" || newColour == "white")
+                    break;
+                await DisplayAlert("Error", "Invalid colour. Please enter black, red, or white.", "OK");
+            }
+
+            // === Cow or Sheep 
+            if (record is Cow cow)
+            {
+                double newMilk;
+                while (true)
+                {
+                    string milkInput = await DisplayPromptAsync("Update", "Enter milk:");
+                    if (double.TryParse(milkInput, out newMilk))
+                        break;
+                    await DisplayAlert("Error", "Invalid numeric input for milk.", "OK");
+                }
+
+                cow.Expense = newExpense;
+                cow.Weight = newWeight;
+                cow.Colour = newColour;
+                cow.Milk = newMilk;
+
+                
+                await _database.UpdateCowAsync(cow);
+
+                QueryOutput.Text += $"Record updated: {cow}\n";
+            }
+            else if (record is Sheep sheep)
+            {
+                double newWool;
+                while (true)
+                {
+                    string woolInput = await DisplayPromptAsync("Update", "Enter wool:");
+                    if (double.TryParse(woolInput, out newWool))
+                        break;
+                    await DisplayAlert("Error", "Invalid numeric input for wool.", "OK");
+                }
+
+                sheep.Expense = newExpense;
+                sheep.Weight = newWeight;
+                sheep.Colour = newColour;
+                sheep.Wool = newWool;
+
+                
+                await _database.UpdateSheepAsync(sheep);
+
+                QueryOutput.Text += $"Record Updated: {sheep}\n";
+            }
+
+            
+            await LoadLivestockAsync();
         }
-
-        string expenseStr = await DisplayPromptAsync("Update", $"Current Expense: {selected.Expense}");
-        string weightStr = await DisplayPromptAsync("Update", $"Current Weight: {selected.Weight}");
-        string colour = await DisplayPromptAsync("Update", $"Current Colour: {selected.Colour}");
-
-        if (!double.TryParse(expenseStr, out double expense) || !double.TryParse(weightStr, out double weight))
-        {
-            await DisplayAlert("Error", "Invalid numeric input", "OK");
-            return;
-        }
-
-        selected.Expense = expense;
-        selected.Weight = weight;
-        selected.Colour = colour;
-
-        if (selected is Cow cow)
-        {
-            string milkStr = await DisplayPromptAsync("Update", $"Current Milk: {cow.Milk}");
-            if (!double.TryParse(milkStr, out double milk)) return;
-            cow.Milk = milk;
-        }
-        else if (selected is Sheep sheep)
-        {
-            string woolStr = await DisplayPromptAsync("Update", $"Current Wool: {sheep.Wool}");
-            if (!double.TryParse(woolStr, out double wool)) return;
-            sheep.Wool = wool;
-        }
-
-        await _database.UpdateItemAsync(selected);
-        await LoadLivestockAsync();
 
     }
+
+
 
     // Delete
     private async void OnDeleteClicked(object sender, EventArgs e)
     {
-        if (LivestockView.SelectedItem is not Farm selected)
+        QueryOutput.Text += "\n==== Deleted Records ====\n\n== Livestock List ==\n";
+
+        foreach (var item in Livestock)
+            QueryOutput.Text += item.ToString() + "\n";
+
+        if (Livestock.Count == 0)
         {
-            await DisplayAlert("Error", "Select an item first", "OK");
+            await DisplayAlert("Error", "No livestock loaded.", "OK");
             return;
         }
 
-        bool confirm = await DisplayAlert("Delete", $"Delete {selected.GetType().Name} {selected.Id}?", "Yes", "No");
-        if (!confirm) return;
 
-        await _database.DeleteItemAsync(selected);
-        await LoadLivestockAsync();
+        while (true)
+        {
+            string idInput = await DisplayPromptAsync("Delete", "Enter livestock id to delete:");
+            if (string.IsNullOrWhiteSpace(idInput))
+                return;
+
+            if (!int.TryParse(idInput, out int id))
+            {
+                await DisplayAlert("Error", "Invalid input. Please enter a numeric id.", "OK");
+                continue;
+            }
+
+            var record = Livestock.FirstOrDefault(x => x.Id == id);
+            if (record == null)
+            {
+                await DisplayAlert("Error", $"Non-existent livestock id: {id}", "OK");
+                continue;
+            }
+
+            bool confirm = await DisplayAlert("Confirm Delete", $"Delete {record.GetType().Name} (ID: {record.Id})?", "Yes", "No");
+            if (!confirm)
+                return;
+
+            await _database.DeleteItemAsync(record);
+            await LoadLivestockAsync();
+            QueryOutput.Text += $"Record Deleted: {record}\n";
+            break;
+        }
+
     }
+
 }

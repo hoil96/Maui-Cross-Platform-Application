@@ -46,9 +46,14 @@ public class Database
         await _connection.InsertAsync(sheep);
     }
 
-    public async Task UpdateItemAsync(Farm farm)
+    public async Task UpdateCowAsync(Cow cow)
     {
-        await _connection.UpdateAsync(farm);
+        await _connection.UpdateAsync(cow);
+    }
+
+    public async Task UpdateSheepAsync(Sheep sheep)
+    {
+        await _connection.UpdateAsync(sheep);
     }
 
     public async Task DeleteItemAsync(Farm farm)

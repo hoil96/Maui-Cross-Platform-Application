@@ -5,20 +5,17 @@
 
     <VerticalStackLayout Padding="10" Spacing="10">
 
+        <!-- 버튼 줄 -->
         <HorizontalStackLayout Spacing="10">
             <Button Text="Load Livestock" Clicked="OnLoadLivestockClicked" />
-            
-
-            <Button Text="Insert" Clicked="OnInsertClicked" />
-            <Button Text="Update" Clicked="OnUpdateClicked" />
-            <Button Text="Delete" Clicked="OnDeleteClicked" />
+            <Button Text="Update Livestock" Clicked="OnUpdateClicked" />
+            <Button Text="Delete Livestock" Clicked="OnDeleteClicked" />
+            <Button Text="Insert Livestock" Clicked="OnInsertClicked" />
         </HorizontalStackLayout>
 
-        <!-- Livestock List -->
+        <!-- livestock 리스트 -->
         <CollectionView x:Name="LivestockView"
                         IsVisible="True"
-
-                        ItemsSource="{Binding Livestock}"
                         SelectionMode="Single">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
@@ -29,19 +26,20 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-
+        <!-- 콘솔 출력창 -->
         <VerticalStackLayout Padding="10">
             <Button Text="Run Query" Clicked="OnQueryClicked" />
             <Editor x:Name="QueryOutput"
-            IsReadOnly="True"
-            AutoSize="TextChanges"
-            FontFamily="Consolas"
-            FontSize="14"
-            TextColor="White"
-            BackgroundColor="Black"
-            Margin="10,20,10,0"
-            HeightRequest="400"/>
+                    IsReadOnly="True"
+                    AutoSize="TextChanges"
+                    FontFamily="Consolas"
+                    FontSize="14"
+                    TextColor="White"
+                    BackgroundColor="Black"
+                    Margin="10,20,10,0"
+                    HeightRequest="400"/>
         </VerticalStackLayout>
 
     </VerticalStackLayout>
 </ContentPage>
+
