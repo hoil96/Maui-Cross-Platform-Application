@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Assessement2.views.DashBoardPg"
+             Title="DashBoard">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Label Text="Farm Dashboard"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <Frame Padding="12" CornerRadius="14" HasShadow="True">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Total Livestock" FontAttributes="Bold" />
+                        <Label Text="—" FontSize="22" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="12" CornerRadius="14" HasShadow="True">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Daily Tax (est.)" FontAttributes="Bold" />
+                        <Label Text="—" FontSize="22" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="12" CornerRadius="14" HasShadow="True">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Profit (est.)" FontAttributes="Bold" />
+                        <Label Text="—" FontSize="22" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Actions grid -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                <Frame Grid.Row="0" Grid.Column="0" Padding="16" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Open Manager"
+                               FontSize="18"
+                               FontAttributes="Bold" />
+                        <Label Text="Load, insert, update, delete, query."
+                               Opacity="0.7" />
+                        <Button Text="Open" Clicked="OnOpenManagerClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="0" Grid.Column="1" Padding="16" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Livestock List"
+                               FontSize="18"
+                               FontAttributes="Bold" />
+                        <Label Text="Search, filter, refresh your animals."
+                               Opacity="0.7" />
+                        <Button Text="Open" Clicked="OnOpenLivestockClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="0" Padding="16" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Reports"
+                               FontSize="18"
+                               FontAttributes="Bold" />
+                        <Label Text="Daily/weekly summaries and charts."
+                               Opacity="0.7" />
+                        <Button Text="Open" Clicked="OnComingSoonClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="1" Padding="16" CornerRadius="16" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Settings"
+                               FontSize="18"
+                               FontAttributes="Bold" />
+                        <Label Text="Theme, currency, and more."
+                               Opacity="0.7" />
+                        <Button Text="Open" Clicked="OnComingSoonClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

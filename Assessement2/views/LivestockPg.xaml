@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Assessement2.views.LivestockPg"
+             Title="Livestock List">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- Search -->
+        <SearchBar Grid.Row="0"
+                   x:Name="SearchBox"
+                   Placeholder="Search by ID or colour..."
+                   TextChanged="OnSearchChanged" />
+
+        <!-- Filters -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Picker x:Name="TypePicker"
+                    Title="Type"
+                    SelectedIndexChanged="OnTypeChanged">
+                <Picker.Items>
+                    <x:String>All</x:String>
+                    <x:String>Cow</x:String>
+                    <x:String>Sheep</x:String>
+                </Picker.Items>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+
+            <Picker x:Name="ColourPicker"
+                    Grid.Column="1"
+                    Title="Colour"
+                    SelectedIndexChanged="OnColourChanged">
+                <Picker.Items>
+                    <x:String>All</x:String>
+                    <x:String>Black</x:String>
+                    <x:String>Red</x:String>
+                    <x:String>White</x:String>
+                </Picker.Items>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+        </Grid>
+
+        <!-- Delete row -->
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="10">
+            <Button x:Name="BtnDelete"
+            Text="Delete Selected"
+            Clicked="OnDeleteSelected"
+            IsEnabled="False" />
+            <Button x:Name="BtnEdit"
+            Text="Edit Selected"
+            Clicked="OnEditSelected"
+            IsEnabled="False" />
+            <Label x:Name="LblSelected"
+           VerticalTextAlignment="Center"
+           Opacity="0.7"
+           Text="No item selected" />
+        </HorizontalStackLayout>
+        
+        <!-- Livestock List -->
+        <RefreshView Grid.Row="3" x:Name="RefreshHost" Refreshing="OnRefresh">
+            <CollectionView x:Name="LivestockList"
+                            EmptyView="No livestock found."
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="12" Margin="0,6" CornerRadius="14" HasShadow="True">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding DisplayInfo}"
+                                       FontFamily="Consolas"
+                                       FontAttributes="Bold"
+                                       FontSize="14" />
+
+                                <!-- Details -->
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                                    <Label Text="{Binding Tax, StringFormat='Tax: {0:F1}'}" />
+                                    <Label Grid.Column="1" Text="{Binding Profit, StringFormat='Profit: {0:F1}'}" />
+                                    <Label Grid.Column="2" Text="{Binding Extra}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

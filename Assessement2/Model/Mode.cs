@@ -12,6 +12,8 @@ public class Farm
 
     public string DisplayInfo => ToString();
 
+    public virtual string Extra => string.Empty;
+
     public override string ToString()
     {
         return $"{GetType().Name,-8}{Id,-6}{Expense,-10:F1}{Weight,-10:F1}{Colour,-10}";
@@ -25,6 +27,8 @@ public class Cow : Farm
     public double Income => Milk * 9.4;
     public double Cost => Expense + Tax;
     public double Profit => Income - Cost;
+
+    public override string Extra => $"Milk: {Milk:F1}";
 
     public string DisplayInfo => ToString();
 
@@ -42,6 +46,8 @@ public class Sheep : Farm
     public double Income => Wool * 6.2;
     public double Cost => Expense + Tax;
     public double Profit => Income - Cost;
+
+    public override string Extra => $"Wool: {Wool:F1}";
 
     public string DisplayInfo => ToString();
 

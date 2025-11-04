@@ -79,4 +79,13 @@
 	  <Folder Include="Pages\" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <MauiXaml Update="views\DashBoardPg.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="views\LivestockPg.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
 </Project>
