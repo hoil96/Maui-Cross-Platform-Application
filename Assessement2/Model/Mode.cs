@@ -1,6 +1,6 @@
 ﻿namespace Assessement2;
 
-public class Farm
+public abstract class Farm
 {
     [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
@@ -8,11 +8,18 @@ public class Farm
     public double Weight { get; set; }
     public string? Colour { get; set; }
 
+   
+
+    // abstract 
+    public abstract double Income { get; }
+    public abstract double Produce { get; }
+    public double Cost => Expense + Tax;
+    public double Profit => Income - Cost;
+
     public double Tax => Weight * 0.02;
 
-    public string DisplayInfo => ToString();
-
-    public virtual string Extra => string.Empty;
+    public virtual string DisplayInfo =>
+        $"{GetType().Name,-7}{Id,-8}{Expense,-8:F1}{Weight,-10:F1}{Colour,-8}";
 
     public override string ToString()
     {
@@ -23,19 +30,15 @@ public class Farm
 public class Cow : Farm
 {
     public double Milk { get; set; }
+    public override double Income => Milk * 9.4;
+    public override double Produce => Milk;
 
     public double Income => Milk * 9.4;
     public double Cost => Expense + Tax;
     public double Profit => Income - Cost;
 
-    public override string Extra => $"Milk: {Milk:F1}";
-
     public string DisplayInfo => ToString();
 
-    public override string ToString()
-    {
-        return $"{GetType().Name,-8}{Id,-6}{Expense,-10:F1}{Weight,-10:F1}{Colour,-10}{Milk,-10:F1}";
-    }
 }
 
 [Table("Sheep")]
@@ -47,12 +50,8 @@ public class Sheep : Farm
     public double Cost => Expense + Tax;
     public double Profit => Income - Cost;
 
-    public override string Extra => $"Wool: {Wool:F1}";
-
     public string DisplayInfo => ToString();
 
-    public override string ToString()
-    {
-        return $"{GetType().Name,-8}{Id,-6}{Expense,-10:F1}{Weight,-10:F1}{Colour,-10}{Wool,-10:F1}";
-    }
+    public override string DisplayInfo =>
+        $"{base.DisplayInfo}{Wool,-8:F1}";
 }
