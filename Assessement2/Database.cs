@@ -25,15 +25,15 @@ public class Database
 
     public async Task<List<Farm>> ReadItemsAsync()
     {
-        var stores = new List<Farm>();
+        var farms = new List<Farm>();
 
         var lst1 = await _connection.Table<Cow>().ToListAsync();
-        stores.AddRange(lst1);
+        farms.AddRange(lst1);
 
         var lst2 = await _connection.Table<Sheep>().ToListAsync();
-        stores.AddRange(lst2);
+        farms.AddRange(lst2);
 
-        return stores;
+        return farms;
     }
 
     public async Task InsertCowAsync(Cow cow)
@@ -59,6 +59,25 @@ public class Database
     public async Task DeleteItemAsync(Farm farm)
     {
         await _connection.DeleteAsync(farm);
+    }
+
+    // Export to text file
+    public async Task<string> ExportToTextAsync(List<Farm> farms)
+    {
+       
+        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
+        
+        string exportPath = Path.Combine(baseDir, "ExportedLivestock.txt");
+
+        
+        using StreamWriter writer = new(exportPath, false);
+        foreach (var item in farms)
+            await writer.WriteLineAsync(item.ToString());
+
+        await writer.WriteLineAsync($"\nTotal profit: {farms.Sum(f => f.Profit):F2}");
+
+        return exportPath;
     }
 }
 

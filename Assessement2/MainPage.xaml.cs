@@ -29,11 +29,19 @@ public partial class MainPage : ContentPage
     {
         Livestock.Clear();
         var all = await _database.ReadItemsAsync();
-        foreach (var item in all)
+
+        if (all == null || all.Count == 0)
         {
-            Livestock.Add(item);
+            await DisplayAlert("Info", "No livestock found in database.", "OK");
+            return;
         }
+
+        foreach (var item in all)
+            Livestock.Add(item);
+
+        await DisplayAlert("Success", $"{Livestock.Count} records loaded successfully!", "OK");
     }
+
 
     private async void OnQueryClicked(object sender, EventArgs e)
     {
@@ -372,6 +380,22 @@ public partial class MainPage : ContentPage
             break;
         }
 
+    }
+
+    private void OnSortClicked(object sender, EventArgs e)
+    {
+        var sorted = Livestock.OrderByDescending(x => x.Weight).ToList();
+        Livestock.Clear();
+        foreach (var item in sorted)
+            Livestock.Add(item);
+    }
+
+    private async void OnExportClicked(object sender, EventArgs e)
+    {
+        string exportPath = Path.Combine(FileSystem.AppDataDirectory, "LivestockExport.txt");
+        var lines = Livestock.Select(x => x.ToString());
+        await File.WriteAllLinesAsync(exportPath, lines);
+        await DisplayAlert("Export Complete", $"Data exported to:\n{exportPath}", "OK");
     }
 
 }

@@ -5,15 +5,23 @@
 
     <VerticalStackLayout Padding="10" Spacing="10">
 
-        <!-- 버튼 줄 -->
+        <!-- App Header -->
+        <Label Text="🐄 Farm Livestock Management"
+           FontSize="24"
+           FontAttributes="Bold"
+           HorizontalOptions="Center" />
+        
+        <!-- Button -->
         <HorizontalStackLayout Spacing="10">
             <Button Text="Load Livestock" Clicked="OnLoadLivestockClicked" />
             <Button Text="Update Livestock" Clicked="OnUpdateClicked" />
             <Button Text="Delete Livestock" Clicked="OnDeleteClicked" />
             <Button Text="Insert Livestock" Clicked="OnInsertClicked" />
+            <Button Text="Sort Livestock" Clicked="OnSortClicked"/>
+            <Button Text="Export to Text" Clicked="OnExportClicked"/>
         </HorizontalStackLayout>
 
-        <!-- livestock 리스트 -->
+        <!-- livestock list -->
         <CollectionView x:Name="LivestockView"
                         IsVisible="True"
                         SelectionMode="Single">
@@ -26,7 +34,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <!-- 콘솔 출력창 -->
+        <!-- Console output -->
         <VerticalStackLayout Padding="10">
             <Button Text="Run Query" Clicked="OnQueryClicked" />
             <Editor x:Name="QueryOutput"
