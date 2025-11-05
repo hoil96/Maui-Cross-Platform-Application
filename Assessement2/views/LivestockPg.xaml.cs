@@ -10,6 +10,8 @@ public partial class LivestockPg : ContentPage
     private List<Farm> _all = new();
     private bool _viewReady; // ensures UI exists before filtering
     private Farm? _selected;
+    private enum SortKey { Weight = 0, Colour = 1, Cost = 2, Profit = 3 }
+    private SortKey _currentSort = SortKey.Weight;
 
     public LivestockPg()
     {
@@ -20,6 +22,12 @@ public partial class LivestockPg : ContentPage
         Loaded += async (_, __) =>
         {
             _viewReady = true;
+
+            if (SortPicker != null && SortPicker.SelectedIndex < 0)
+                SortPicker.SelectedIndex = 0; // Weight
+
+            _currentSort = (SortKey)(SortPicker?.SelectedIndex ?? 0);
+
             await ReloadAsync();
         };
     }
@@ -70,7 +78,7 @@ public partial class LivestockPg : ContentPage
                 x.Id.ToString().Contains(q) ||
                 (x.Colour ?? "").ToLowerInvariant().Contains(q));
 
-        var filtered = data.ToList();
+        var filtered = ApplySort(data, _currentSort);
         _visible.Clear();
         foreach (var item in filtered)
             _visible.Add(item);
@@ -151,6 +159,58 @@ public partial class LivestockPg : ContentPage
         await ReloadAsync();
         await DisplayAlert("Updated", "Record updated successfully.", "OK");
     }
+
+    private List<Farm> ApplySort(IEnumerable<Farm> data, SortKey key)
+    {
+        return key switch
+        {
+            SortKey.Weight => data.OrderByDescending(x => x.Weight)
+                                  .ThenBy(x => x.Id).ToList(),
+
+            SortKey.Colour => data.OrderByDescending(x => (x.Colour ?? string.Empty).ToLowerInvariant())
+                                  .ThenBy(x => x.Id).ToList(),
+
+            SortKey.Cost => data.OrderByDescending(x => x.Cost)
+                                  .ThenBy(x => x.Id).ToList(),
+
+            SortKey.Profit => data.OrderByDescending(x => x.Profit)
+                                  .ThenBy(x => x.Id).ToList(),
+
+            _ => data.ToList()
+        };
+    }
+
+    private void OnSortChanged(object sender, EventArgs e)
+    {
+        _currentSort = (SortKey)(SortPicker?.SelectedIndex ?? 0);
+
+        var sorted = ApplySort(_visible, _currentSort);
+        _visible.Clear();
+        foreach (var item in sorted) _visible.Add(item);
+    }
+
+    private void OnSortByWeight(object sender, EventArgs e)
+    {
+        var sorted = _visible.OrderByDescending(x => x.Weight).ToList();
+        _visible.Clear();
+        foreach (var item in sorted)
+            _visible.Add(item);
+    }
+
+    private async void OnExportData(object sender, EventArgs e)
+    {
+        if (_visible.Count == 0)
+        {
+            await DisplayAlert("Export", "No data to export.", "OK");
+            return;
+        }
+
+        string exportPath = Path.Combine(FileSystem.AppDataDirectory, "LivestockExport.txt");
+        var lines = _visible.Select(x => x.ToString());
+        await File.WriteAllLinesAsync(exportPath, lines);
+        await DisplayAlert("Export Complete", $"Data exported to:\n{exportPath}", "OK");
+    }
+
 
     // Fully qualify TextChangedEventArgs to avoid WinUI ambiguity
     private void OnSearchChanged(object sender, Microsoft.Maui.Controls.TextChangedEventArgs e) => ApplyFilters();

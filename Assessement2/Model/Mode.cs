@@ -33,11 +33,11 @@ public class Cow : Farm
     public override double Income => Milk * 9.4;
     public override double Produce => Milk;
 
-    public double Income => Milk * 9.4;
-    public double Cost => Expense + Tax;
-    public double Profit => Income - Cost;
+    //public double Cost => Expense + Tax;
+    //public double Profit => Income - Cost;
 
-    public string DisplayInfo => ToString();
+    public override string DisplayInfo =>
+        $"{base.DisplayInfo}{Milk,-8:F1}";
 
 }
 
@@ -46,11 +46,11 @@ public class Sheep : Farm
 {
     public double Wool { get; set; }
 
-    public double Income => Wool * 6.2;
-    public double Cost => Expense + Tax;
-    public double Profit => Income - Cost;
+    public override double Produce => Wool;
+    public override double Income => Wool * 6.2;
+    //public double Cost => Expense + Tax;
+    //public double Profit => Income - Cost;
 
-    public string DisplayInfo => ToString();
 
     public override string DisplayInfo =>
         $"{base.DisplayInfo}{Wool,-8:F1}";
