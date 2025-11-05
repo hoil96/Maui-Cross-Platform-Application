@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Assessement2.views.QueryPg"
+             Title="Query Livestock">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Filters -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Picker x:Name="TypePicker" Title="Type">
+                    <Picker.Items>
+                        <x:String>all</x:String>
+                        <x:String>cow</x:String>
+                        <x:String>sheep</x:String>
+                    </Picker.Items>
+                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                </Picker>
+
+                <Picker x:Name="ColourPicker" Title="Colour" Grid.Column="1">
+                    <Picker.Items>
+                        <x:String>all</x:String>
+                        <x:String>black</x:String>
+                        <x:String>red</x:String>
+                        <x:String>white</x:String>
+                    </Picker.Items>
+                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                </Picker>
+            </Grid>
+
+            <Button Text="Run Query" Clicked="OnRunQuery" />
+
+            <!-- Selected subset -->
+            <Frame Padding="14" CornerRadius="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Selected Livestock" FontSize="18" FontAttributes="Bold"/>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+                        <Label Text="Count:"/>
+                        <Label x:Name="SelCount" Grid.Column="1" />
+                        <Label Text="Percentage:" Grid.Row="1"/>
+                        <Label x:Name="SelPct" Grid.Row="1" Grid.Column="1"/>
+                        <Label Text="Daily tax:" Grid.Row="2"/>
+                        <Label x:Name="SelTax" Grid.Row="2" Grid.Column="1"/>
+                        <Label Text="Profit/Loss:" Grid.Row="3"/>
+                        <Label x:Name="SelProfit" Grid.Row="3" Grid.Column="1"/>
+                        <Label Text="Average weight:" Grid.Row="4"/>
+                        <Label x:Name="SelAvgWeight" Grid.Row="4" Grid.Column="1"/>
+                        <Label Text="Produce amount:" Grid.Row="5"/>
+                        <Label x:Name="SelProduce" Grid.Row="5" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Whole farm -->
+            <Frame Padding="14" CornerRadius="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Farm Stats" FontSize="18" FontAttributes="Bold"/>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8">
+                        <Label Text="30 days govt tax:"/>
+                        <Label x:Name="FarmTax30" Grid.Column="1"/>
+                        <Label Text="Farm daily profit:" Grid.Row="1"/>
+                        <Label x:Name="FarmDailyProfit" Grid.Row="1" Grid.Column="1"/>
+                        <Label Text="Avg weight (all):" Grid.Row="2"/>
+                        <Label x:Name="FarmAvgWeight" Grid.Row="2" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Profitability per animal -->
+            <Frame Padding="14" CornerRadius="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Profitability (per animal)" FontSize="18" FontAttributes="Bold"/>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8">
+                        <Label Text="Avg cow profit/day:"/>
+                        <Label x:Name="AvgCowProfit" Grid.Column="1"/>
+                        <Label Text="Avg sheep profit/day:" Grid.Row="1"/>
+                        <Label x:Name="AvgSheepProfit" Grid.Row="1" Grid.Column="1"/>
+                        <Label Text="Conclusion:" Grid.Row="2"/>
+                        <Label x:Name="Conclusion" Grid.Row="2" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Profit Forecast -->
+            <Frame Padding="14" CornerRadius="16" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Profit Forecast (future investment)"
+               FontSize="18"
+               FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="800,Auto,100" ColumnSpacing="10">
+                        <Picker x:Name="ForecastTypePicker"
+                    Title="Type">
+                            <Picker.Items>
+                                <x:String>cow</x:String>
+                                <x:String>sheep</x:String>
+                            </Picker.Items>
+                            <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                        </Picker>
+
+                        <!-- Quantity Entry -->
+                        <Entry x:Name="ForecastQtyEntry"
+                        Grid.Column="1"
+                        Placeholder="Qty"
+                        Keyboard="Numeric"
+                        MaxLength="3"
+                        WidthRequest="110"
+                        HorizontalOptions="Fill"
+                        BackgroundColor="#2C2C2E"
+                        TextColor="White"
+                        PlaceholderColor="#9CA3AF"
+                        HorizontalTextAlignment="Center"
+                        Completed="OnForecastQtyCompleted"/>
+
+                        <Button Grid.Column="2"
+                    Text="Calculate"
+                    FontAttributes="Bold"
+                    BackgroundColor="#A78BFA"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnForecastClicked" />
+                    </Grid>
+
+                    <Label x:Name="ForecastResultLabel"
+               Text="—"
+               FontSize="16"
+               TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

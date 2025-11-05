@@ -1,5 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Linq;
+using CommunityToolkit.Maui.Storage;
+using System.Text;
+using System.IO;
 
 namespace Assessement2.views;
 
@@ -8,18 +11,24 @@ public partial class LivestockPg : ContentPage
     private readonly Database _db = new();
     private readonly ObservableCollection<Farm> _visible = new();
     private List<Farm> _all = new();
-    private bool _viewReady; // ensures UI exists before filtering
+    private bool _viewReady;
     private Farm? _selected;
+    private enum SortKey { Weight = 0, Colour = 1, Cost = 2, Profit = 3 }
+    private SortKey _currentSort = SortKey.Weight;
 
     public LivestockPg()
     {
         InitializeComponent();
         LivestockList.ItemsSource = _visible;
 
-        // wait for the visual tree to exist before loading
         Loaded += async (_, __) =>
         {
             _viewReady = true;
+
+            if (SortPicker != null && SortPicker.SelectedIndex < 0)
+                SortPicker.SelectedIndex = 0; // Weight
+
+            _currentSort = (SortKey)(SortPicker?.SelectedIndex ?? 0);
             await ReloadAsync();
         };
     }
@@ -49,7 +58,6 @@ public partial class LivestockPg : ContentPage
 
     private void ApplyFilters()
     {
-        // Guard against null UI elements or early calls
         if (!_viewReady || SearchBox == null || TypePicker == null || ColourPicker == null)
             return;
 
@@ -70,7 +78,7 @@ public partial class LivestockPg : ContentPage
                 x.Id.ToString().Contains(q) ||
                 (x.Colour ?? "").ToLowerInvariant().Contains(q));
 
-        var filtered = data.ToList();
+        var filtered = ApplySort(data, _currentSort);
         _visible.Clear();
         foreach (var item in filtered)
             _visible.Add(item);
@@ -152,7 +160,80 @@ public partial class LivestockPg : ContentPage
         await DisplayAlert("Updated", "Record updated successfully.", "OK");
     }
 
-    // Fully qualify TextChangedEventArgs to avoid WinUI ambiguity
+    private List<Farm> ApplySort(IEnumerable<Farm> data, SortKey key)
+    {
+        return key switch
+        {
+            SortKey.Weight => data.OrderByDescending(x => x.Weight)
+                                  .ThenBy(x => x.Id).ToList(),
+
+            SortKey.Colour => data.OrderByDescending(x => (x.Colour ?? string.Empty).ToLowerInvariant())
+                                  .ThenBy(x => x.Id).ToList(),
+
+            SortKey.Cost => data.OrderByDescending(x => x.Cost)
+                                  .ThenBy(x => x.Id).ToList(),
+
+            SortKey.Profit => data.OrderByDescending(x => x.Profit)
+                                  .ThenBy(x => x.Id).ToList(),
+
+            _ => data.ToList()
+        };
+    }
+
+    private void OnSortChanged(object sender, EventArgs e)
+    {
+        _currentSort = (SortKey)(SortPicker?.SelectedIndex ?? 0);
+
+        var sorted = ApplySort(_visible, _currentSort);
+        _visible.Clear();
+        foreach (var item in sorted) _visible.Add(item);
+    }
+
+    private void OnSortByWeight(object sender, EventArgs e)
+    {
+        var sorted = _visible.OrderByDescending(x => x.Weight).ToList();
+        _visible.Clear();
+        foreach (var item in sorted)
+            _visible.Add(item);
+    }
+
+    private async void OnExportData(object sender, EventArgs e)
+    {
+        if (_visible.Count == 0)
+        {
+            await DisplayAlert("Export", "No data to export.", "OK");
+            return;
+        }
+
+        // Build CSV (adjust columns if you like)
+        var sb = new StringBuilder();
+        sb.AppendLine("Type,Id,Expense,Weight,Colour,Extra,Tax");
+
+        foreach (var x in _visible)
+        {
+            var type = x.GetType().Name;
+            var extra = x is Cow c ? c.Milk.ToString("0.###")
+                      : x is Sheep s ? s.Wool.ToString("0.###")
+                      : "";
+            var tax = (x.Weight * 0.02).ToString("0.###"); // or x.Tax if you have it
+
+            sb.AppendLine($"{type},{x.Id},{x.Expense:0.###},{x.Weight:0.###},{x.Colour},{extra},{tax}");
+        }
+
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(sb.ToString()));
+        var suggestedName = $"Livestock_{DateTime.Now:yyyyMMdd_HHmm}.csv";
+
+        var result = await FileSaver.Default.SaveAsync(
+            suggestedName,
+            stream,
+            cancellationToken: default);
+
+        if (result.IsSuccessful)
+            await DisplayAlert("Exported", $"Saved to:\n{result.FilePath}", "OK");
+        else
+            await DisplayAlert("Export failed", result.Exception?.Message ?? "Unknown error", "OK");
+    }
+
     private void OnSearchChanged(object sender, Microsoft.Maui.Controls.TextChangedEventArgs e) => ApplyFilters();
     private void OnTypeChanged(object sender, EventArgs e) => ApplyFilters();
     private void OnColourChanged(object sender, EventArgs e) => ApplyFilters();

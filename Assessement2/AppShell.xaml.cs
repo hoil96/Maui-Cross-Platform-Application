@@ -1,4 +1,5 @@
-﻿namespace Assessement2
+﻿using Assessement2.views;
+namespace Assessement2
 {
     public partial class AppShell : Shell
     {
@@ -6,7 +7,9 @@
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
-            Routing.RegisterRoute(nameof(views.LivestockPg), typeof(views.LivestockPg));
+            Routing.RegisterRoute(nameof(LivestockPg), typeof(LivestockPg));
+            Routing.RegisterRoute(nameof(ReportsPg), typeof(ReportsPg));
+            Routing.RegisterRoute(nameof(QueryPg), typeof(QueryPg));
         }
     }
 }
