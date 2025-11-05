@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:micro="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             x:Class="Assessement2.views.ReportsPg"
+             BackgroundColor="#0f1014"
+             Title="Reports">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto" Padding="4,0">
+                <Label Text="Farm Reports" FontSize="26" FontAttributes="Bold" TextColor="#EDEFF5"/>
+                <Button Grid.Column="1"
+                        Text="Refresh"
+                        Padding="18,8"
+                        CornerRadius="12"
+                        Command="{Binding RefreshCommand}"
+                        BackgroundColor="#B39DFF"
+                        TextColor="#111217"/>
+            </Grid>
+
+            <!-- Responsive cards: 2 per row (48% width), 1 per row on narrow screens -->
+            <FlexLayout x:Name="Cards"
+            Direction="Row"
+            Wrap="Wrap"
+            AlignItems="Stretch"
+            JustifyContent="SpaceBetween">
+
+                <!-- === CARD 1: Type count === -->
+                <Frame x:Name="CardType"
+                FlexLayout.Basis="48%"   
+                FlexLayout.Grow="1"
+                Margin="0,0,12,12"
+                HasShadow="False" Padding="12" CornerRadius="16"
+                BackgroundColor="#151720" BorderColor="#222433">
+                    <!-- your existing Type card content -->
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Livestock Count (Type)" TextColor="#EDEFF5" FontSize="16" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" Text="{Binding CountSummary}" TextColor="#AAB2C8"/>
+                        </Grid>
+                        <micro:ChartView Chart="{Binding TypeBar}" HeightRequest="160"/>
+                        <HorizontalStackLayout Spacing="18">
+                            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8">
+                                <BoxView WidthRequest="14" HeightRequest="14" Color="#7DD3FC" />
+                                <Label Grid.Column="1" Text="Cows" TextColor="#AAB2C8"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8">
+                                <BoxView WidthRequest="14" HeightRequest="14" Color="#F472B6" />
+                                <Label Grid.Column="1" Text="Sheep" TextColor="#AAB2C8"/>
+                            </Grid>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- === CARD 2: Colour distribution === -->
+                <Frame x:Name="CardColour"
+           FlexLayout.Basis="48%"
+           FlexLayout.Grow="1"
+           Margin="0,0,0,12"
+           HasShadow="False" Padding="12" CornerRadius="16"
+           BackgroundColor="#151720" BorderColor="#222433">
+                    <!-- your existing Colour card content -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Colour Distribution" TextColor="#EDEFF5" FontSize="16" FontAttributes="Bold"/>
+                        <micro:ChartView Chart="{Binding ColourPie}" HeightRequest="160"/>
+                        <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center" Margin="0,8,0,0"
+                        BindableLayout.ItemsSource="{Binding ColourLegend}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <HorizontalStackLayout Spacing="8" Margin="0,4,16,0">
+                                        <BoxView WidthRequest="14" HeightRequest="14" Color="{Binding ColorHex}" />
+                                        <Label Text="{Binding Label}" TextColor="#AAB2C8" />
+                                        <Label Text="{Binding ValueLabel}" TextColor="#EDEFF5" FontAttributes="Bold" />
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- === CARD 3: Costs (full row) === -->
+                <Frame x:Name="CardCost"
+           FlexLayout.Basis="100%"
+           Margin="0,0,0,12"
+           HasShadow="False" Padding="12" CornerRadius="16"
+           BackgroundColor="#151720" BorderColor="#222433">
+                    <!-- your existing Costs card content -->
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Costs by Animal Type" TextColor="#EDEFF5" FontSize="16" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" Text="{Binding CostSummary}" TextColor="#AAB2C8"/>
+                        </Grid>
+                        <micro:ChartView Chart="{Binding CostBar}" HeightRequest="160"/>
+                        <HorizontalStackLayout Spacing="18">
+                            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8">
+                                <BoxView WidthRequest="14" HeightRequest="14" Color="#34D399" />
+                                <Label Grid.Column="1" Text="Cow $" TextColor="#AAB2C8"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8">
+                                <BoxView WidthRequest="14" HeightRequest="14" Color="#FBBF24" />
+                                <Label Grid.Column="1" Text="Sheep $" TextColor="#AAB2C8"/>
+                            </Grid>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Visual states: switch to 1-per-row by setting Basis to 100% -->
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup>
+                        <!-- narrow screens -->
+                        <VisualState x:Name="Narrow">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0"/>
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter TargetName="CardType"   Property="FlexLayout.Basis" Value="100%"/>
+                                <Setter TargetName="CardColour" Property="FlexLayout.Basis" Value="100%"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <!-- wide screens -->
+                        <VisualState x:Name="Wide">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="700"/>
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter TargetName="CardType"   Property="FlexLayout.Basis" Value="48%"/>
+                                <Setter TargetName="CardColour" Property="FlexLayout.Basis" Value="48%"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </FlexLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

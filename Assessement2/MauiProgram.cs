@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using SkiaSharp.Views.Maui.Controls.Hosting;
+using static Assessement2.views.DashBoardPg;
 
 namespace Assessement2
 {
@@ -9,17 +11,25 @@ namespace Assessement2
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseSkiaSharp()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-
+            builder.Services.AddSingleton<Database>();
+            builder.Services.AddSingleton<Assessement2.Services.IChartDataService,
+                                          Assessement2.Services.ChartDataService>();
+            builder.Services.AddTransient<Assessement2.viewModel.ReportsVm>();
+            builder.Services.AddTransient<Assessement2.views.ReportsPg>();
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
-            return builder.Build();
+            var app = builder.Build();
+            ServiceHelper.Current = app;
+            return app;
+
         }
     }
 

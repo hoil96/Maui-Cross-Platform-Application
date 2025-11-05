@@ -65,7 +65,7 @@
                                FontAttributes="Bold" />
                         <Label Text="Daily/weekly summaries and charts."
                                Opacity="0.7" />
-                        <Button Text="Open" Clicked="OnComingSoonClicked" />
+                        <Button Text="Open" Clicked="OnOpenReports" />
                     </VerticalStackLayout>
                 </Frame>
 
