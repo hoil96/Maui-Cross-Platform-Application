@@ -21,7 +21,7 @@
                         TextColor="#111217"/>
             </Grid>
 
-            <!-- Responsive cards: 2 per row (48% width), 1 per row on narrow screens -->
+            <!-- Responsive cards: 2 per row , 1 per row on narrow screens -->
             <FlexLayout x:Name="Cards"
             Direction="Row"
             Wrap="Wrap"

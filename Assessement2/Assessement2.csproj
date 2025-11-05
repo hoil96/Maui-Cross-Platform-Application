@@ -92,6 +92,9 @@
 	  <MauiXaml Update="views\LivestockPg.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="views\QueryPg.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="views\ReportsPg.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

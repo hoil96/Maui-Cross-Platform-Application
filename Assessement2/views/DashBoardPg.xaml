@@ -14,21 +14,21 @@
                 <Frame Padding="12" CornerRadius="14" HasShadow="True">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Total Livestock" FontAttributes="Bold" />
-                        <Label Text="—" FontSize="22" />
+                        <Label x:Name="TotalLivestockLabel" Text="—" FontSize="22" />
                     </VerticalStackLayout>
                 </Frame>
 
                 <Frame Padding="12" CornerRadius="14" HasShadow="True">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Daily Tax (est.)" FontAttributes="Bold" />
-                        <Label Text="—" FontSize="22" />
+                        <Label x:Name="TaxLabel" Text="—" FontSize="22" />
                     </VerticalStackLayout>
                 </Frame>
 
                 <Frame Padding="12" CornerRadius="14" HasShadow="True">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Profit (est.)" FontAttributes="Bold" />
-                        <Label Text="—" FontSize="22" />
+                        <Label x:Name="ProfitLabel" Text="—" FontSize="22" />
                     </VerticalStackLayout>
                 </Frame>
             </Grid>
@@ -71,12 +71,12 @@
 
                 <Frame Grid.Row="1" Grid.Column="1" Padding="16" CornerRadius="16" HasShadow="True">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Settings"
+                        <Label Text="Query Livestock"
                                FontSize="18"
                                FontAttributes="Bold" />
-                        <Label Text="Theme, currency, and more."
+                        <Label Text="Search, filter, and calculate livestock stats."
                                Opacity="0.7" />
-                        <Button Text="Open" Clicked="OnComingSoonClicked" />
+                        <Button Text="Open" Clicked="OnOpenQueryClicked" />
                     </VerticalStackLayout>
                 </Frame>
 

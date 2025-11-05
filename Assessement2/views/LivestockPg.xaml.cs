@@ -27,7 +27,6 @@ public partial class LivestockPg : ContentPage
                 SortPicker.SelectedIndex = 0; // Weight
 
             _currentSort = (SortKey)(SortPicker?.SelectedIndex ?? 0);
-
             await ReloadAsync();
         };
     }

@@ -22,6 +22,7 @@ namespace Assessement2
                                           Assessement2.Services.ChartDataService>();
             builder.Services.AddTransient<Assessement2.viewModel.ReportsVm>();
             builder.Services.AddTransient<Assessement2.views.ReportsPg>();
+            builder.Services.AddTransient<Assessement2.views.QueryPg>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

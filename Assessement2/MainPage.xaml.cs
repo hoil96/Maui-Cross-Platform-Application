@@ -206,7 +206,7 @@ public partial class MainPage : ContentPage
         }
 
 
-       
+
         await LoadLivestockAsync();
 
         // Console output
@@ -237,20 +237,20 @@ public partial class MainPage : ContentPage
             if (!int.TryParse(idInput, out id))
             {
                 await DisplayAlert("Error", "Invalid input. Please enter a numeric id.", "OK");
-                continue; 
+                continue;
             }
 
             var record = Livestock.FirstOrDefault(x => x.Id == id);
             if (record == null)
             {
                 await DisplayAlert("Error", $"Non-existent livestock id: {id}", "OK");
-                continue; 
+                continue;
             }
 
-           // Data
+            // Data
             QueryOutput.Text += $"Existing record to be updated: {record}\n";
 
-            
+
             double newExpense, newWeight;
             string newColour;
 
@@ -301,7 +301,7 @@ public partial class MainPage : ContentPage
                 cow.Colour = newColour;
                 cow.Milk = newMilk;
 
-                
+
                 await _database.UpdateCowAsync(cow);
 
                 QueryOutput.Text += $"Record updated: {cow}\n";
@@ -322,13 +322,13 @@ public partial class MainPage : ContentPage
                 sheep.Colour = newColour;
                 sheep.Wool = newWool;
 
-                
+
                 await _database.UpdateSheepAsync(sheep);
 
                 QueryOutput.Text += $"Record Updated: {sheep}\n";
             }
 
-            
+
             await LoadLivestockAsync();
         }
 
