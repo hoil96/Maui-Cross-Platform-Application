@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Assessement2"
+             xmlns:chart="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             x:Class="Assessement2.ChartsPage"
+             Title="Livestock Charts">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="30">
+
+            <Label Text="Livestock Count by Type"
+                   FontAttributes="Bold"
+                   FontSize="20"
+                   HorizontalOptions="Center" />
+            <chart:ChartView x:Name="TypeChart"
+                             HeightRequest="200"/>
+
+            <Label Text="Distribution by Colour"
+                   FontAttributes="Bold"
+                   FontSize="20"
+                   HorizontalOptions="Center" />
+            <chart:ChartView x:Name="ColourChart"
+                             HeightRequest="200"/>
+
+            <Label Text="Profit Comparison"
+                   FontAttributes="Bold"
+                   FontSize="20"
+                   HorizontalOptions="Center" />
+            <chart:ChartView x:Name="ProfitChart"
+                             HeightRequest="200"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

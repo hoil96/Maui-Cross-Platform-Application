@@ -19,6 +19,7 @@
             <Button Text="Insert Livestock" Clicked="OnInsertClicked" />
             <Button Text="Sort Livestock" Clicked="OnSortClicked"/>
             <Button Text="Export to Text" Clicked="OnExportClicked"/>
+            <Button Text="Open Charts" Clicked="OnOpenChartsClicked"/>
         </HorizontalStackLayout>
 
         <!-- livestock list -->
@@ -44,7 +45,7 @@
                     FontSize="14"
                     TextColor="White"
                     BackgroundColor="Black"
-                    Margin="10,20,10,0"
+                    Margin="10,20,10,10"
                     HeightRequest="400"/>
         </VerticalStackLayout>
 

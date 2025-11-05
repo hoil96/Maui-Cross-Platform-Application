@@ -16,7 +16,11 @@ public partial class MainPage : ContentPage
 
         LivestockView.ItemsSource = Livestock;
     }
-
+    // chart
+    private async void OnOpenChartsClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ChartsPage(Livestock.ToList()));
+    }
     // Load DB
     private async void OnLoadLivestockClicked(object sender, EventArgs e)
     {
