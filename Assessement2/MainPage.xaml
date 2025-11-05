@@ -1,53 +1,222 @@
-﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Assessement2.MainPage"
-             Title="Farm Livestock">
+             Title="Open Manager">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
 
-    <VerticalStackLayout Padding="10" Spacing="10">
+            <Label Text="🐄 Livestock Manager" FontSize="28" FontAttributes="Bold" />
 
-        <!-- App Header -->
-        <Label Text="🐄 Farm Livestock Management"
-           FontSize="24"
+            <Frame Padding="14" CornerRadius="16" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add / Edit Livestock" FontSize="18" FontAttributes="Bold"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                    ColumnSpacing="12" RowSpacing="8">
+
+                        <!-- Row 0: ID read-only -->
+                        <Grid Grid.Row="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Text="ID" VerticalTextAlignment="Center" />
+                            <Entry x:Name="IdEntry"
+                            Grid.Column="1"
+                            IsReadOnly="True"
+                            IsEnabled="False"
+                            Placeholder="auto"
+                            TextColor="#9CA3AF" />
+                        </Grid>
+
+                        <!-- Row 1: Type & Colour -->
+                        <Picker x:Name="TypePicker"
+                            Grid.Row="1"
+                            Title="Type"
+                            SelectedIndexChanged="OnTypeChanged">
+                            <Picker.Items>
+                                <x:String>Cow</x:String>
+                                <x:String>Sheep</x:String>
+                            </Picker.Items>
+                            <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                        </Picker>
+
+                        <Picker x:Name="ColourPicker"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Title="Colour">
+                            <Picker.Items>
+                                <x:String>Black</x:String>
+                                <x:String>Red</x:String>
+                                <x:String>White</x:String>
+                            </Picker.Items>
+                            <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                        </Picker>
+
+                        <!-- Row 2/3: Expense + validation -->
+                        <Entry x:Name="ExpenseEntry"
+                        Grid.Row="2" Grid.ColumnSpan="2"
+                        Keyboard="Numeric"
+                        Placeholder="Expense ($)"
+                        Completed="OnValidateNumbers" />
+                        <Label x:Name="ExpenseError"
+                        Grid.Row="3" Grid.ColumnSpan="2"
+                        IsVisible="False"
+                        FontSize="12" TextColor="#ef4444"
+                        Text="Expense must be a non-negative number."/>
+
+                        <!-- Row 4/5: Weight + validation -->
+                        <Entry x:Name="WeightEntry"
+                        Grid.Row="4" Grid.ColumnSpan="2"
+                        Keyboard="Numeric"
+                        Placeholder="Weight (kg)"
+                        Completed="OnValidateNumbers" />
+                        <Label x:Name="WeightError"
+                        Grid.Row="5" Grid.ColumnSpan="2"
+                        IsVisible="False"
+                        FontSize="12" TextColor="#ef4444"
+                        Text="Weight must be a positive number."/>
+
+                        <!-- Row 6: Milk (for Cow) -->
+                        <Grid Grid.Row="6" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*">
+                            <Label x:Name="MilkLabel" Text="Milk (L/day)" VerticalTextAlignment="Center"/>
+                            <Entry x:Name="MilkEntry" Grid.Column="1" Keyboard="Numeric" Placeholder="e.g., 12.5" Completed="OnValidateNumbers"/>
+                        </Grid>
+
+                        <!-- Row 7: Wool (for Sheep) -->
+                        <Grid Grid.Row="7" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*">
+                            <Label x:Name="WoolLabel" Text="Wool (kg/day)" VerticalTextAlignment="Center" IsVisible="False"/>
+                            <Entry x:Name="WoolEntry" Grid.Column="1" Keyboard="Numeric" Placeholder="e.g., 1.2" IsVisible="False" Completed="OnValidateNumbers"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Buttons -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Button x:Name="BtnSave" Text="Save" Clicked="OnSaveClicked" BackgroundColor="#16a34a" TextColor="White" CornerRadius="10"/>
+                        <Button Grid.Column="1" Text="Clear" Clicked="OnClearClicked" CornerRadius="10"/>
+                        <Button Grid.Column="2" Text="Load"  Clicked="OnLoadClicked"  CornerRadius="10"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <!-- STATS -->
+            <Frame Padding="14" CornerRadius="16" HasShadow="True">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Farm statistics" FontAttributes="Bold"/>
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8">
+                        <Label Text="Total livestock:"/>
+                        <Label x:Name="StatTotal" Grid.Column="1"/>
+                        <Label Grid.Row="1" Text="Daily tax (sum):"/>
+                        <Label x:Name="StatTax" Grid.Row="1" Grid.Column="1"/>
+                        <Label Grid.Row="2" Text="Average weight:"/>
+                        <Label x:Name="StatAvgWeight" Grid.Row="2" Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- FILTERS -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <SearchBar x:Name="SearchBox" Placeholder="Search by ID or colour..." TextChanged="OnSearchChanged"/>
+                <Picker x:Name="SortPicker" Grid.Column="1" Title="Sort" SelectedIndexChanged="OnSortChanged">
+                    <Picker.Items>
+                        <x:String>Weight (desc)</x:String>
+                        <x:String>Colour (A–Z)</x:String>
+                        <x:String>Id (asc)</x:String>
+                    </Picker.Items>
+                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                </Picker>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                <Label x:Name="SelectedLabel" Text="No item selected" Opacity="0.7" VerticalTextAlignment="Center"/>
+                <Button Grid.Column="1" x:Name="BtnEdit"   Text="Edit Selected"   IsEnabled="False" Clicked="OnEditSelected"/>
+                <Button Grid.Column="2" x:Name="BtnDelete" Text="Delete Selected" IsEnabled="False" Clicked="OnDeleteSelected"/>
+            </Grid>
+
+            <Frame Padding="10" Margin="0,6,0,0" CornerRadius="14" HasShadow="True">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label FontFamily="Consolas"
+           FontSize="14"
            FontAttributes="Bold"
-           HorizontalOptions="Center" />
+           Text="Type    Id     Expense   Weight   Colour   Wool/Milk" />
+                    <Label Grid.Column="1"
+           FontAttributes="Bold"
+           Opacity="0.7"
+           Text="" />
+                </Grid>
+            </Frame>
 
-        <!-- Button -->
-        <HorizontalStackLayout Spacing="10">
-            <Button Text="Load Livestock" Clicked="OnLoadLivestockClicked" />
-            <Button Text="Update Livestock" Clicked="OnUpdateClicked" />
-            <Button Text="Delete Livestock" Clicked="OnDeleteClicked" />
-            <Button Text="Insert Livestock" Clicked="OnInsertClicked" />
-            <Button Text="Sort Livestock" Clicked="OnSortClicked"/>
-            <Button Text="Export to Text" Clicked="OnExportClicked"/>
-        </HorizontalStackLayout>
+            <!-- TABLE -->
+            <RefreshView x:Name="RefreshHost"
+             Refreshing="OnRefresh">
+                <CollectionView x:Name="LivestockView"
+                  SelectionMode="Single"
+                  SelectionChanged="OnSelectionChanged"
+                  EmptyView="No livestock found.">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame x:Name="RowFrame"
+               Padding="12"
+               Margin="0,8"
+               CornerRadius="14"
+               HasShadow="True">
 
-        <!-- livestock list -->
-        <CollectionView x:Name="LivestockView"
-                        IsVisible="True"
-                        SelectionMode="Single">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame Padding="6" BorderColor="Gray" CornerRadius="8" Margin="0,4">
-                        <Label Text="{Binding DisplayInfo}" />
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                                <!-- Only the current selection is coloured; previous goes back to Normal automatically -->
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="SelectionStates">
+                                        <VisualState x:Name="Normal">
+                                            <VisualState.Setters>
+                                                <Setter TargetName="RowFrame"
+                          Property="BackgroundColor"
+                          Value="{AppThemeBinding Light=#FFFFFF, Dark=#0B0F13}" />
+                                                <Setter TargetName="RowFrame"
+                          Property="BorderColor"
+                          Value="{AppThemeBinding Light=#E5E7EB, Dark=#374151}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
 
-        <!-- Console output -->
-        <VerticalStackLayout Padding="10">
-            <Button Text="Run Query" Clicked="OnQueryClicked" />
-            <Editor x:Name="QueryOutput"
-                    IsReadOnly="True"
-                    AutoSize="TextChanges"
-                    FontFamily="Consolas"
-                    FontSize="14"
-                    TextColor="White"
-                    BackgroundColor="Black"
-                    Margin="10,20,10,0"
-                    HeightRequest="400"/>
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter TargetName="RowFrame"
+                          Property="BackgroundColor"
+                          Value="{AppThemeBinding Light=#DBEAFE, Dark=#1E293B}" />
+                                                <Setter TargetName="RowFrame"
+                          Property="BorderColor"
+                          Value="{AppThemeBinding Light=#2563EB, Dark=#60A5FA}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <!-- Your existing row content -->
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding DisplayInfo}"
+                   FontFamily="Consolas"
+                   FontAttributes="Bold"
+                   FontSize="14" />
+                                    <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="8">
+                                        <Label Text="{Binding Tax, StringFormat='Tax: {0:F1}'}" />
+                                        <Label Grid.Column="1"
+                     Text="{Binding Profit, StringFormat='Profit: {0:F1}'}" />
+                                        <Label Grid.Column="2"
+                     Text="{Binding Extra}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+            
+            <!-- LOG -->
+            <Frame Padding="10" CornerRadius="12" HasShadow="True">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Action log" FontAttributes="Bold"/>
+                    <Editor x:Name="Log" AutoSize="TextChanges" FontFamily="Consolas"
+                  FontSize="13" TextColor="White" BackgroundColor="#111827" HeightRequest="180"/>
+                </VerticalStackLayout>
+            </Frame>
+
         </VerticalStackLayout>
-
-    </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
-

@@ -41,7 +41,7 @@
                         <Label Text="Open Manager"
                                FontSize="18"
                                FontAttributes="Bold" />
-                        <Label Text="Load, insert, update, delete, query."
+                        <Label Text="Load, Insert, Update, Delete, Actionlog."
                                Opacity="0.7" />
                         <Button Text="Open" Clicked="OnOpenManagerClicked" />
                     </VerticalStackLayout>
@@ -52,7 +52,7 @@
                         <Label Text="Livestock List"
                                FontSize="18"
                                FontAttributes="Bold" />
-                        <Label Text="Search, filter, refresh your animals."
+                        <Label Text="Export, Search, Filter, Edit and Delete."
                                Opacity="0.7" />
                         <Button Text="Open" Clicked="OnOpenLivestockClicked" />
                     </VerticalStackLayout>
